@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PUBLISHER
+  CREATOR
+  ADMIN
+}
+
+enum CreatorStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum CodeStatus {
+  ACTIVE
+  PAUSED
+  EXPIRED
+}
+
+enum SaleStatus {
+  COMPLETED
+  PENDING
+  REFUNDED
+}
+
+enum EarningStatus {
+  PENDING
+  PAID
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  ENDED
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum BillStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+}
+
+enum ProgramStatus {
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      UserRole
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company        Company?        @relation("CompanyOwner")
+  companyMembers CompanyMember[]
+  creatorProfile CreatorProfile?
+}
+
+model Company {
+  id            String   @id @default(cuid())
+  name          String
+  logo          String?
+  website       String?
+  contactPerson String?
+  industry      String?
+  ownerId       String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  owner    User             @relation("CompanyOwner", fields: [ownerId], references: [id])
+  members  CompanyMember[]
+  programs CreatorProgram[]
+  bills    ServiceBill[]
+}
+
+model CompanyMember {
+  id        String   @id @default(cuid())
+  companyId String
+  userId    String
+  role      String   @default("member")
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@unique([companyId, userId])
+}
+
+model CreatorProfile {
+  id             String        @id @default(cuid())
+  userId         String        @unique
+  displayName    String
+  bio            String?
+  platforms      Json?
+  followerCount  Int           @default(0)
+  language       String?
+  region         String?
+  categories     String[]
+  status         CreatorStatus @default(PENDING)
+  paymentMethod  String?
+  paymentDetails Json?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  user             User              @relation(fields: [userId], references: [id])
+  creatorCodes     CreatorCode[]
+  earnings         CreatorEarning[]
+  payouts          Payout[]
+  campaignCreators CampaignCreator[]
+  contents         CreatorContent[]
+}
+
+model CreatorProgram {
+  id             String        @id @default(cuid())
+  companyId      String
+  gameName       String
+  gameLogo       String?
+  description    String?
+  commissionRate Float         @default(0.07)
+  status         ProgramStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  company      Company          @relation(fields: [companyId], references: [id])
+  creatorCodes CreatorCode[]
+  sales        Sale[]
+  campaigns    Campaign[]
+  contents     CreatorContent[]
+}
+
+model CreatorCode {
+  id        String     @id @default(cuid())
+  programId String
+  creatorId String
+  code      String     @unique
+  status    CodeStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  program CreatorProgram @relation(fields: [programId], references: [id])
+  creator CreatorProfile @relation(fields: [creatorId], references: [id])
+  sales   Sale[]
+}
+
+model Sale {
+  id              String     @id @default(cuid())
+  creatorCodeId   String
+  programId       String
+  playerId        String?
+  amount          Float
+  currency        String     @default("USD")
+  skuDescription  String?
+  platform        String?
+  status          SaleStatus @default(COMPLETED)
+  transactionId   String?
+  isFirstPurchase Boolean    @default(false)
+  isReactivation  Boolean    @default(false)
+  createdAt       DateTime   @default(now())
+
+  creatorCode CreatorCode     @relation(fields: [creatorCodeId], references: [id])
+  program     CreatorProgram  @relation(fields: [programId], references: [id])
+  earning     CreatorEarning?
+}
+
+model CreatorEarning {
+  id        String        @id @default(cuid())
+  saleId    String        @unique
+  creatorId String
+  amount    Float
+  status    EarningStatus @default(PENDING)
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+
+  sale    Sale           @relation(fields: [saleId], references: [id])
+  creator CreatorProfile @relation(fields: [creatorId], references: [id])
+}
+
+model Campaign {
+  id          String         @id @default(cuid())
+  programId   String
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  bonusRate   Float          @default(0)
+  briefUrl    String?
+  assets      Json?
+  status      CampaignStatus @default(DRAFT)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  program  CreatorProgram    @relation(fields: [programId], references: [id])
+  creators CampaignCreator[]
+}
+
+model CampaignCreator {
+  id         String    @id @default(cuid())
+  campaignId String
+  creatorId  String
+  status     String    @default("invited")
+  joinedAt   DateTime?
+  createdAt  DateTime  @default(now())
+
+  campaign Campaign       @relation(fields: [campaignId], references: [id])
+  creator  CreatorProfile @relation(fields: [creatorId], references: [id])
+
+  @@unique([campaignId, creatorId])
+}
+
+model Payout {
+  id          String       @id @default(cuid())
+  creatorId   String
+  amount      Float
+  currency    String       @default("USD")
+  method      String?
+  status      PayoutStatus @default(PENDING)
+  processedAt DateTime?
+  createdAt   DateTime     @default(now())
+
+  creator CreatorProfile @relation(fields: [creatorId], references: [id])
+}
+
+model ServiceBill {
+  id           String     @id @default(cuid())
+  companyId    String
+  period       String
+  hours        Float
+  hourlyRate   Float      @default(20)
+  serviceTotal Float
+  cpsAmount    Float      @default(0)
+  cpsRate      Float      @default(0.07)
+  totalAmount  Float
+  status       BillStatus @default(DRAFT)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model CreatorContent {
+  id          String    @id @default(cuid())
+  creatorId   String
+  programId   String?
+  platform    String
+  url         String
+  title       String?
+  views       Int       @default(0)
+  likes       Int       @default(0)
+  comments    Int       @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  creator CreatorProfile  @relation(fields: [creatorId], references: [id])
+  program CreatorProgram? @relation(fields: [programId], references: [id])
+}
