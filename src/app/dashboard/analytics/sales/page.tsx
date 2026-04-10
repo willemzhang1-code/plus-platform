@@ -24,11 +24,11 @@ function formatCurrency(value: number) {
 function EmptyState({ title, description }: { title: string; description: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
-      <div className="bg-gray-100 p-4 rounded-full mb-4">
-        <BarChart3 className="w-8 h-8 text-gray-400" />
+      <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4">
+        <BarChart3 className="w-8 h-8 text-mint" />
       </div>
-      <h3 className="text-lg font-medium text-gray-900">{title}</h3>
-      <p className="text-sm text-muted-foreground mt-1 max-w-sm">{description}</p>
+      <h3 className="text-lg font-medium text-foreground">{title}</h3>
+      <p className="text-sm text-text-mute mt-1 max-w-sm">{description}</p>
     </div>
   );
 }
@@ -61,8 +61,8 @@ export default function SalesAnalyticsPage() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("sales.title")}</h1>
-          <p className="text-muted-foreground text-sm mt-1">{t("sales.subtitle")}</p>
+          <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("sales.title")}</h1>
+          <p className="text-text-mute text-sm mt-1">{t("sales.subtitle")}</p>
         </div>
         <Select value={timeRange} onValueChange={(v) => v && setTimeRange(v)}>
           <SelectTrigger className="w-[160px]">
@@ -89,20 +89,20 @@ export default function SalesAnalyticsPage() {
                 <AreaChart data={mockRevenueChart}>
                   <defs>
                     <linearGradient id="salesGrossGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6366f1" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#34D399" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#34D399" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="salesNetGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#6EE7B7" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#6EE7B7" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="date" tick={{ fill: "#888", fontSize: 12 }} tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fill: "#888", fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
-                  <Tooltip formatter={(value) => [formatCurrency(Number(value))]} contentStyle={{ borderRadius: "8px", border: "1px solid #e5e7eb", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)" }} />
-                  <Area type="monotone" dataKey="grossRevenue" stroke="#6366f1" strokeWidth={2} fill="url(#salesGrossGrad)" name={t("sales.grossRevenue")} />
-                  <Area type="monotone" dataKey="netRevenue" stroke="#8b5cf6" strokeWidth={2} fill="url(#salesNetGrad)" name={t("sales.netRevenue")} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
+                  <XAxis dataKey="date" tick={{ fill: "#5C5C5C", fontSize: 12 }} tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fill: "#5C5C5C", fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
+                  <Tooltip formatter={(value) => [formatCurrency(Number(value))]} contentStyle={{ borderRadius: "8px", border: "1px solid #262626", background: "#151515", color: "#F5F5F5", boxShadow: "0 4px 12px rgba(0,0,0,0.4)" }} />
+                  <Area type="monotone" dataKey="grossRevenue" stroke="#34D399" strokeWidth={2} fill="url(#salesGrossGrad)" name={t("sales.grossRevenue")} />
+                  <Area type="monotone" dataKey="netRevenue" stroke="#6EE7B7" strokeWidth={2} fill="url(#salesNetGrad)" name={t("sales.netRevenue")} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -118,12 +118,12 @@ export default function SalesAnalyticsPage() {
           <CardTitle className="text-base font-semibold">{t("sales.snapshot")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-5 divide-x">
+          <div className="grid grid-cols-5 divide-x divide-ink-line">
             {earningsSnapshots.map((snap) => (
               <div key={snap.label} className="px-4 first:pl-0 last:pr-0">
-                <p className="text-xs text-muted-foreground font-medium">{snap.label}</p>
-                <p className="text-lg font-bold mt-1">{formatCurrency(snap.data.gross)}</p>
-                <p className="text-xs text-muted-foreground">{t("sales.net")}: {formatCurrency(snap.data.net)}</p>
+                <p className="text-xs text-text-mute font-medium">{snap.label}</p>
+                <p className="text-lg font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{formatCurrency(snap.data.gross)}</p>
+                <p className="text-xs text-text-mute">{t("sales.net")}: {formatCurrency(snap.data.net)}</p>
               </div>
             ))}
           </div>
@@ -135,9 +135,9 @@ export default function SalesAnalyticsPage() {
         {performanceCards.map((card) => (
           <Card key={card.label}>
             <CardContent className="pt-6">
-              <p className="text-xs text-muted-foreground font-medium">{card.label}</p>
-              <p className="text-2xl font-bold mt-1">{card.value}</p>
-              <p className="text-xs text-muted-foreground mt-1">{card.sub}</p>
+              <p className="text-xs text-text-mute font-medium">{card.label}</p>
+              <p className="text-2xl font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{card.value}</p>
+              <p className="text-xs text-text-mute mt-1">{card.sub}</p>
             </CardContent>
           </Card>
         ))}

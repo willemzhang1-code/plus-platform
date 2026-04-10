@@ -13,8 +13,8 @@ export default function CreatorSettingsPage() {
   return (
     <div className="space-y-8 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t("creator.nav.settings")}</h1>
-        <p className="text-gray-500 mt-1">{t("settings.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("creator.nav.settings")}</h1>
+        <p className="text-text-mute mt-1">{t("settings.subtitle")}</p>
       </div>
 
       <Card className="border-0 shadow-sm">
@@ -34,7 +34,7 @@ export default function CreatorSettingsPage() {
             <Label>{t("auth.email")}</Label>
             <Input placeholder="you@email.com" type="email" />
           </div>
-          <Button className="bg-indigo-600 hover:bg-indigo-700">{t("common.save")}</Button>
+          <Button className="bg-mint text-ink hover:bg-mint-bright font-semibold">{t("common.save")}</Button>
         </CardContent>
       </Card>
 
@@ -59,7 +59,7 @@ export default function CreatorSettingsPage() {
             <Label>Twitter / X URL</Label>
             <Input placeholder="https://x.com/username" />
           </div>
-          <Button className="bg-indigo-600 hover:bg-indigo-700">{t("common.save")}</Button>
+          <Button className="bg-mint text-ink hover:bg-mint-bright font-semibold">{t("common.save")}</Button>
         </CardContent>
       </Card>
 
@@ -76,7 +76,7 @@ export default function CreatorSettingsPage() {
             <Label>PayPal Email</Label>
             <Input placeholder="you@email.com" type="email" />
           </div>
-          <Button className="bg-indigo-600 hover:bg-indigo-700">{t("common.save")}</Button>
+          <Button className="bg-mint text-ink hover:bg-mint-bright font-semibold">{t("common.save")}</Button>
         </CardContent>
       </Card>
     </div>

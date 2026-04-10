@@ -18,8 +18,8 @@ export default function SettingsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("settings.title")}</h1>
-        <p className="text-muted-foreground text-sm mt-1">{t("settings.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("settings.title")}</h1>
+        <p className="text-text-mute text-sm mt-1">{t("settings.subtitle")}</p>
       </div>
 
       <Tabs value={tab} onValueChange={(v) => v && setTab(v)}>
@@ -54,7 +54,7 @@ export default function SettingsPage() {
             <CardContent>
               <div className="flex gap-3">
                 <Input placeholder="API Key Label" className="max-w-sm" />
-                <Button className="bg-indigo-600 hover:bg-indigo-700">
+                <Button className="bg-mint text-ink hover:bg-mint-bright font-semibold">
                   <Key className="w-4 h-4 mr-2" />
                   {t("settings.generateKey")}
                 </Button>
@@ -78,15 +78,15 @@ export default function SettingsPage() {
                 <TableBody>
                   <TableRow>
                     <TableCell className="font-medium">Production Key</TableCell>
-                    <TableCell><code className="text-xs bg-gray-100 px-2 py-1 rounded">pk_live_••••••••••••abcd</code></TableCell>
+                    <TableCell><code className="text-xs bg-ink-card border border-ink-line text-text-mid px-2 py-1 rounded">pk_live_••••••••••••abcd</code></TableCell>
                     <TableCell><Badge variant="secondary">Private</Badge></TableCell>
-                    <TableCell className="text-muted-foreground">2025-01-15</TableCell>
+                    <TableCell className="text-text-mute">2025-01-15</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell className="font-medium">Test Key</TableCell>
-                    <TableCell><code className="text-xs bg-gray-100 px-2 py-1 rounded">pk_test_••••••••••••efgh</code></TableCell>
+                    <TableCell><code className="text-xs bg-ink-card border border-ink-line text-text-mid px-2 py-1 rounded">pk_test_••••••••••••efgh</code></TableCell>
                     <TableCell><Badge variant="secondary">Public</Badge></TableCell>
-                    <TableCell className="text-muted-foreground">2025-02-20</TableCell>
+                    <TableCell className="text-text-mute">2025-02-20</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
@@ -98,7 +98,7 @@ export default function SettingsPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-base">{t("settings.teamMembers")}</CardTitle>
-              <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700">
+              <Button size="sm" className="bg-mint text-ink hover:bg-mint-bright font-semibold">
                 <Plus className="w-4 h-4 mr-2" />
                 {t("settings.inviteMember")}
               </Button>
@@ -118,7 +118,7 @@ export default function SettingsPage() {
                     <TableCell className="font-medium">Admin</TableCell>
                     <TableCell>admin@plus.gg</TableCell>
                     <TableCell><Badge>Owner</Badge></TableCell>
-                    <TableCell className="text-muted-foreground">-</TableCell>
+                    <TableCell className="text-text-mute">-</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
@@ -148,7 +148,7 @@ export default function SettingsPage() {
                 <Label>{t("settings.industry")}</Label>
                 <Input placeholder={t("settings.industry")} />
               </div>
-              <Button className="bg-indigo-600 hover:bg-indigo-700">{t("settings.saveChanges")}</Button>
+              <Button className="bg-mint text-ink hover:bg-mint-bright font-semibold">{t("settings.saveChanges")}</Button>
             </CardContent>
           </Card>
         </TabsContent>

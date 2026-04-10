@@ -22,18 +22,18 @@ export default function EarningsPage() {
   });
 
   const summaryCards = [
-    { title: t("creator.totalEarnings"), value: `$${mockCreatorDashboard.totalEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: DollarSign, color: "text-green-600", bg: "bg-green-50" },
-    { title: t("creator.thisMonth"), value: `$${mockCreatorDashboard.thisMonthEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: TrendingUp, color: "text-indigo-600", bg: "bg-indigo-50" },
-    { title: "Last Month", value: `$${mockCreatorDashboard.lastMonthEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: TrendingDown, color: "text-blue-600", bg: "bg-blue-50" },
-    { title: t("creator.pendingEarnings"), value: `$${mockCreatorDashboard.pendingEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: Clock, color: "text-amber-600", bg: "bg-amber-50" },
+    { title: t("creator.totalEarnings"), value: `$${mockCreatorDashboard.totalEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: DollarSign, color: "text-mint", bg: "bg-mint-dim/40 border border-mint/30" },
+    { title: t("creator.thisMonth"), value: `$${mockCreatorDashboard.thisMonthEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: TrendingUp, color: "text-mint", bg: "bg-mint-dim/40 border border-mint/30" },
+    { title: "Last Month", value: `$${mockCreatorDashboard.lastMonthEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: TrendingDown, color: "text-mint", bg: "bg-mint-dim/40 border border-mint/30" },
+    { title: t("creator.pendingEarnings"), value: `$${mockCreatorDashboard.pendingEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, icon: Clock, color: "text-mint-bright", bg: "bg-mint-dim/40 border border-mint/30" },
   ];
 
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t("creator.nav.earnings")}</h1>
-          <p className="text-gray-500 mt-1">{t("creator.welcomeDesc")}</p>
+          <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("creator.nav.earnings")}</h1>
+          <p className="text-text-mute mt-1">{t("creator.welcomeDesc")}</p>
         </div>
         <Button variant="outline" className="gap-2">
           <Download className="h-4 w-4" />
@@ -47,8 +47,8 @@ export default function EarningsPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">{c.title}</p>
-                  <p className="text-2xl font-bold mt-1">{c.value}</p>
+                  <p className="text-sm text-text-mute">{c.title}</p>
+                  <p className="text-2xl font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{c.value}</p>
                 </div>
                 <div className={`${c.bg} ${c.color} p-3 rounded-xl`}>
                   <c.icon className="h-5 w-5" />
@@ -92,12 +92,12 @@ export default function EarningsPage() {
               <TableBody>
                 {filtered.map((e) => (
                   <TableRow key={e.id}>
-                    <TableCell className="text-gray-500">{e.date}</TableCell>
+                    <TableCell className="text-text-mute">{e.date}</TableCell>
                     <TableCell className="font-medium">{e.gameName}</TableCell>
-                    <TableCell className="text-gray-500">{e.sku}</TableCell>
+                    <TableCell className="text-text-mute">{e.sku}</TableCell>
                     <TableCell className="text-right font-semibold">${e.amount.toFixed(2)}</TableCell>
                     <TableCell>
-                      <Badge className={e.status === "PAID" ? "bg-green-100 text-green-700 hover:bg-green-100" : "bg-amber-100 text-amber-700 hover:bg-amber-100"}>
+                      <Badge className={e.status === "PAID" ? "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim" : "bg-[#3a2e10] text-amber-300 border border-amber-500/30 hover:bg-[#3a2e10]"}>
                         {e.status}
                       </Badge>
                     </TableCell>
@@ -107,9 +107,9 @@ export default function EarningsPage() {
             </Table>
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-              <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+              <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+              <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+              <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
             </div>
           )}
         </CardContent>

@@ -27,14 +27,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      <aside className="w-60 flex flex-col bg-gray-900 text-white shrink-0">
-        <div className="px-6 py-5 border-b border-white/10">
-          <h1 className="text-xl font-bold tracking-tight leading-tight">Plus</h1>
-          <p className="text-[9px] text-gray-600 -mt-0.5">Powered by Aplus Japan</p>
-          <p className="text-xs text-gray-400 mt-1">{t("admin.title")}</p>
+    <div className="flex h-screen overflow-hidden bg-background text-foreground">
+      <aside className="w-60 flex flex-col bg-ink-alt border-r border-ink-line shrink-0">
+        <div className="px-6 py-5 border-b border-ink-line">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_12px_rgba(52,211,153,0.6)]" />
+            <div className="flex flex-col leading-none">
+              <span className="text-foreground text-xl font-medium tracking-tight font-[family-name:var(--font-fraunces)]">
+                Plus
+              </span>
+              <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-text-dim">
+                {t("admin.title")}
+              </span>
+            </div>
+          </div>
         </div>
-        <nav className="flex-1 px-3 py-4 space-y-1">
+        <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const isActive = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
             return (
@@ -43,7 +51,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 className={cn(
                   "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
-                  isActive ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                  isActive
+                    ? "bg-mint-dim/60 text-mint border border-mint/30"
+                    : "text-text-mid hover:bg-ink-card hover:text-foreground border border-transparent"
                 )}
               >
                 <item.icon className="w-4 h-4" />
@@ -52,17 +62,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             );
           })}
         </nav>
-        <div className="px-3 py-4 border-t border-white/10 space-y-3">
+        <div className="px-3 py-4 border-t border-ink-line space-y-3">
           <div className="px-3">
-            <LanguageSwitcher className="text-gray-400 border-gray-600" />
+            <LanguageSwitcher />
           </div>
-          <button onClick={handleLogout} className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-gray-400 hover:text-white hover:bg-white/5 w-full">
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-mid hover:text-mint hover:bg-ink-card w-full transition-colors"
+          >
             <LogOut className="w-4 h-4" />
             {t("auth.logout")}
           </button>
         </div>
       </aside>
-      <main className="flex-1 overflow-y-auto bg-gray-50">
+      <main className="flex-1 overflow-y-auto bg-background">
         <div className="p-8">{children}</div>
       </main>
     </div>

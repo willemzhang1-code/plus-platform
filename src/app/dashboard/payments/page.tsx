@@ -8,10 +8,10 @@ import { mockPayments } from "@/lib/mock-data";
 import { useI18n } from "@/lib/i18n";
 
 const statusStyles: Record<string, string> = {
-  PAID: "bg-green-100 text-green-700 hover:bg-green-100",
-  DRAFT: "bg-gray-100 text-gray-600 hover:bg-gray-100",
-  SENT: "bg-blue-100 text-blue-700 hover:bg-blue-100",
-  OVERDUE: "bg-red-100 text-red-700 hover:bg-red-100",
+  PAID: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
+  DRAFT: "bg-ink-card text-text-mute border border-ink-line hover:bg-ink-card",
+  SENT: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
+  OVERDUE: "bg-destructive/15 text-destructive border border-destructive/30 hover:bg-destructive/15",
 };
 
 function fmt(v: number) {
@@ -26,8 +26,8 @@ export default function PaymentsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("payments.title")}</h1>
-        <p className="text-muted-foreground text-sm mt-1">{t("payments.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("payments.title")}</h1>
+        <p className="text-text-mute text-sm mt-1">{t("payments.subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-6">
@@ -35,10 +35,10 @@ export default function PaymentsPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("payments.totalPaid")}</p>
-                <p className="text-2xl font-bold mt-1">{fmt(totalPaid)}</p>
+                <p className="text-sm text-text-mute">{t("payments.totalPaid")}</p>
+                <p className="text-2xl font-medium mt-1 text-mint font-[family-name:var(--font-fraunces)]">{fmt(totalPaid)}</p>
               </div>
-              <div className="bg-green-50 text-green-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-3 rounded-lg">
                 <CheckCircle className="w-5 h-5" />
               </div>
             </div>
@@ -48,10 +48,10 @@ export default function PaymentsPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("payments.outstanding")}</p>
-                <p className="text-2xl font-bold mt-1">{fmt(outstanding)}</p>
+                <p className="text-sm text-text-mute">{t("payments.outstanding")}</p>
+                <p className="text-2xl font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{fmt(outstanding)}</p>
               </div>
-              <div className="bg-amber-50 text-amber-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint-bright p-3 rounded-lg">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
@@ -61,10 +61,10 @@ export default function PaymentsPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("payments.feeStructure")}</p>
-                <p className="text-lg font-bold mt-1">{t("payments.serviceCPS")}</p>
+                <p className="text-sm text-text-mute">{t("payments.feeStructure")}</p>
+                <p className="text-lg font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{t("payments.serviceCPS")}</p>
               </div>
-              <div className="bg-indigo-50 text-indigo-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-3 rounded-lg">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function PaymentsPage() {
                 {mockPayments.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.period}</TableCell>
-                    <TableCell className="text-right text-muted-foreground">{fmt(p.creatorPayouts)}</TableCell>
+                    <TableCell className="text-right text-text-mute">{fmt(p.creatorPayouts)}</TableCell>
                     <TableCell className="text-right">{fmt(p.serviceFee)}</TableCell>
                     <TableCell className="text-right">{fmt(p.cpsAmount)}</TableCell>
                     <TableCell className="text-right font-bold">{fmt(p.totalBilled)}</TableCell>
@@ -104,9 +104,9 @@ export default function PaymentsPage() {
             </Table>
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-              <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+              <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+              <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+              <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
             </div>
           )}
         </CardContent>

@@ -43,18 +43,26 @@ export default function CreatorLayout({
   ];
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-background text-foreground">
       {/* Sidebar */}
-      <aside className="w-64 flex flex-col bg-gradient-to-b from-[#4f46e5] to-[#7c3aed] text-white shrink-0">
+      <aside className="w-64 flex flex-col bg-ink-alt border-r border-ink-line shrink-0">
         {/* Logo */}
-        <div className="px-6 py-6">
-          <h1 className="text-2xl font-bold tracking-tight leading-tight">Plus</h1>
-          <p className="text-[9px] text-indigo-200/50 -mt-0.5">Powered by Aplus Japan</p>
-          <p className="text-sm text-indigo-200 mt-1">Creator Hub</p>
+        <div className="px-6 py-5 border-b border-ink-line">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_12px_rgba(52,211,153,0.6)]" />
+            <div className="flex flex-col leading-none">
+              <span className="text-foreground text-xl font-medium tracking-tight font-[family-name:var(--font-fraunces)]">
+                Plus
+              </span>
+              <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-text-dim">
+                Creator Hub
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 space-y-1">
+        <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
           {sidebarLinks.map((link) => {
             const isActive =
               link.href === "/creator"
@@ -65,13 +73,13 @@ export default function CreatorLayout({
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-white/20 text-white"
-                    : "text-indigo-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-mint-dim/60 text-mint border border-mint/30"
+                    : "text-text-mid hover:bg-ink-card hover:text-foreground border border-transparent"
                 )}
               >
-                <link.icon className="h-5 w-5" />
+                <link.icon className="h-4 w-4" />
                 {link.label}
               </Link>
             );
@@ -79,19 +87,19 @@ export default function CreatorLayout({
         </nav>
 
         {/* Creator info */}
-        <div className="px-4 py-3 border-t border-white/20 space-y-2">
+        <div className="px-4 py-3 border-t border-ink-line space-y-3">
           <div className="px-1">
-            <LanguageSwitcher className="text-indigo-100 border-white/30" />
+            <LanguageSwitcher />
           </div>
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">
+            <div className="h-9 w-9 rounded-full bg-mint-dim border border-mint/30 flex items-center justify-center text-sm font-medium text-mint">
               C
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">Creator</p>
-              <p className="text-[10px] text-indigo-200/70 truncate">Creator</p>
+              <p className="text-sm font-medium text-foreground truncate">Creator</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-text-dim truncate">Creator</p>
             </div>
-            <button onClick={handleLogout} className="text-indigo-200 hover:text-white">
+            <button onClick={handleLogout} className="text-text-mute hover:text-mint transition-colors">
               <LogOut className="h-4 w-4" />
             </button>
           </div>
@@ -99,7 +107,7 @@ export default function CreatorLayout({
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-y-auto bg-gray-50/50">
+      <main className="flex-1 overflow-y-auto bg-background">
         <div className="p-8">{children}</div>
       </main>
     </div>

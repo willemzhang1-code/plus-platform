@@ -14,9 +14,9 @@ const creators = mockTopCreators.map((c, i) => ({
 }));
 
 const statusStyles: Record<string, string> = {
-  Approved: "bg-green-100 text-green-700 hover:bg-green-100",
-  Pending: "bg-amber-100 text-amber-700 hover:bg-amber-100",
-  Rejected: "bg-red-100 text-red-700 hover:bg-red-100",
+  Approved: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
+  Pending: "bg-[#3a2e10] text-amber-300 border border-amber-500/30 hover:bg-[#3a2e10]",
+  Rejected: "bg-destructive/15 text-destructive border border-destructive/30 hover:bg-destructive/15",
 };
 
 export default function AdminCreatorsPage() {
@@ -25,8 +25,8 @@ export default function AdminCreatorsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t("admin.creators.title")}</h1>
-        <p className="text-gray-500 mt-1">{t("admin.creators.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("admin.creators.title")}</h1>
+        <p className="text-text-mute mt-1">{t("admin.creators.subtitle")}</p>
       </div>
 
       <Card>
@@ -59,10 +59,10 @@ export default function AdminCreatorsPage() {
                     <TableCell>
                       {c.status === "Pending" && (
                         <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="h-7 text-green-600 border-green-200 hover:bg-green-50">
+                          <Button size="sm" variant="outline" className="h-7 text-mint border-mint/30 hover:bg-mint-dim">
                             <Check className="w-3 h-3 mr-1" />{t("admin.approve")}
                           </Button>
-                          <Button size="sm" variant="outline" className="h-7 text-red-600 border-red-200 hover:bg-red-50">
+                          <Button size="sm" variant="outline" className="h-7 text-destructive border-destructive/30 hover:bg-destructive/10">
                             <X className="w-3 h-3 mr-1" />{t("admin.reject")}
                           </Button>
                         </div>
@@ -74,9 +74,9 @@ export default function AdminCreatorsPage() {
             </Table>
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-              <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+              <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+              <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+              <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
             </div>
           )}
         </CardContent>

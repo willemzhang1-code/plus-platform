@@ -11,9 +11,9 @@ import { mockContentInsights } from "@/lib/mock-data";
 import { useI18n } from "@/lib/i18n";
 
 const platformColors: Record<string, string> = {
-  YouTube: "bg-red-100 text-red-700 hover:bg-red-100",
-  TikTok: "bg-gray-900 text-white hover:bg-gray-900",
-  Twitch: "bg-purple-100 text-purple-700 hover:bg-purple-100",
+  YouTube: "bg-destructive/15 text-destructive border border-destructive/30 hover:bg-destructive/15",
+  TikTok: "bg-ink-card text-foreground border border-ink-line hover:bg-ink-card",
+  Twitch: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
 };
 
 function fmt(v: number) {
@@ -38,18 +38,18 @@ export default function ContentInsightsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("content.title")}</h1>
-        <p className="text-muted-foreground text-sm mt-1">{t("content.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("content.title")}</h1>
+        <p className="text-text-mute text-sm mt-1">{t("content.subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-4 gap-4">
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="bg-blue-50 text-blue-600 p-2 rounded-lg"><Video className="w-4 h-4" /></div>
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-2 rounded-lg"><Video className="w-4 h-4" /></div>
               <div>
-                <p className="text-xs text-muted-foreground">{t("content.totalVideos")}</p>
-                <p className="text-xl font-bold">{mockContentInsights.length}</p>
+                <p className="text-xs text-text-mute">{t("content.totalVideos")}</p>
+                <p className="text-xl font-medium text-foreground font-[family-name:var(--font-fraunces)]">{mockContentInsights.length}</p>
               </div>
             </div>
           </CardContent>
@@ -57,10 +57,10 @@ export default function ContentInsightsPage() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="bg-cyan-50 text-cyan-600 p-2 rounded-lg"><Eye className="w-4 h-4" /></div>
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-2 rounded-lg"><Eye className="w-4 h-4" /></div>
               <div>
-                <p className="text-xs text-muted-foreground">{t("content.totalViews")}</p>
-                <p className="text-xl font-bold">{totalViews.toLocaleString()}</p>
+                <p className="text-xs text-text-mute">{t("content.totalViews")}</p>
+                <p className="text-xl font-medium text-foreground font-[family-name:var(--font-fraunces)]">{totalViews.toLocaleString()}</p>
               </div>
             </div>
           </CardContent>
@@ -68,10 +68,10 @@ export default function ContentInsightsPage() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="bg-pink-50 text-pink-600 p-2 rounded-lg"><ThumbsUp className="w-4 h-4" /></div>
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-2 rounded-lg"><ThumbsUp className="w-4 h-4" /></div>
               <div>
-                <p className="text-xs text-muted-foreground">{t("content.totalLikes")}</p>
-                <p className="text-xl font-bold">{totalLikes.toLocaleString()}</p>
+                <p className="text-xs text-text-mute">{t("content.totalLikes")}</p>
+                <p className="text-xl font-medium text-foreground font-[family-name:var(--font-fraunces)]">{totalLikes.toLocaleString()}</p>
               </div>
             </div>
           </CardContent>
@@ -79,10 +79,10 @@ export default function ContentInsightsPage() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="bg-green-50 text-green-600 p-2 rounded-lg"><MessageSquare className="w-4 h-4" /></div>
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-2 rounded-lg"><MessageSquare className="w-4 h-4" /></div>
               <div>
-                <p className="text-xs text-muted-foreground">{t("content.linkedRevenue")}</p>
-                <p className="text-xl font-bold">{fmt(totalRevenue)}</p>
+                <p className="text-xs text-text-mute">{t("content.linkedRevenue")}</p>
+                <p className="text-xl font-medium text-mint font-[family-name:var(--font-fraunces)]">{fmt(totalRevenue)}</p>
               </div>
             </div>
           </CardContent>
@@ -134,16 +134,16 @@ export default function ContentInsightsPage() {
                     <TableCell className="text-right">{c.likes.toLocaleString()}</TableCell>
                     <TableCell className="text-right">{c.comments.toLocaleString()}</TableCell>
                     <TableCell className="text-right font-medium">{fmt(c.revenue)}</TableCell>
-                    <TableCell className="text-muted-foreground text-sm">{c.publishedAt}</TableCell>
+                    <TableCell className="text-text-mute text-sm">{c.publishedAt}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-              <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+              <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+              <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+              <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
             </div>
           )}
         </CardContent>

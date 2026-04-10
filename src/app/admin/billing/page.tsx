@@ -12,9 +12,9 @@ function fmt(v: number) {
 }
 
 const statusStyles: Record<string, string> = {
-  PAID: "bg-green-100 text-green-700 hover:bg-green-100",
-  DRAFT: "bg-gray-100 text-gray-600 hover:bg-gray-100",
-  SENT: "bg-blue-100 text-blue-700 hover:bg-blue-100",
+  PAID: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
+  DRAFT: "bg-ink-card text-text-mute border border-ink-line hover:bg-ink-card",
+  SENT: "bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim",
 };
 
 export default function BillingPage() {
@@ -23,8 +23,8 @@ export default function BillingPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t("admin.billing.title")}</h1>
-        <p className="text-gray-500 mt-1">{t("admin.billing.subtitle")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("admin.billing.title")}</h1>
+        <p className="text-text-mute mt-1">{t("admin.billing.subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-6">
@@ -32,10 +32,10 @@ export default function BillingPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("admin.totalServiceFees")}</p>
-                <p className="text-2xl font-bold mt-1">{fmt(mockAdminStats.totalServiceFees)}</p>
+                <p className="text-sm text-text-mute">{t("admin.totalServiceFees")}</p>
+                <p className="text-2xl font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{fmt(mockAdminStats.totalServiceFees)}</p>
               </div>
-              <div className="bg-purple-50 text-purple-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-3 rounded-lg">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
@@ -45,10 +45,10 @@ export default function BillingPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("admin.totalCPS")}</p>
-                <p className="text-2xl font-bold mt-1">{fmt(mockAdminStats.totalCPS)}</p>
+                <p className="text-sm text-text-mute">{t("admin.totalCPS")}</p>
+                <p className="text-2xl font-medium mt-1 text-foreground font-[family-name:var(--font-fraunces)]">{fmt(mockAdminStats.totalCPS)}</p>
               </div>
-              <div className="bg-emerald-50 text-emerald-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-3 rounded-lg">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
@@ -58,11 +58,11 @@ export default function BillingPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{t("admin.monthlyRevenue")}</p>
-                <p className="text-2xl font-bold mt-1">{fmt(mockAdminStats.totalServiceFees + mockAdminStats.totalCPS)}</p>
-                <p className="text-xs text-muted-foreground mt-1">{t("payments.serviceCPS")}</p>
+                <p className="text-sm text-text-mute">{t("admin.monthlyRevenue")}</p>
+                <p className="text-2xl font-medium mt-1 text-mint font-[family-name:var(--font-fraunces)]">{fmt(mockAdminStats.totalServiceFees + mockAdminStats.totalCPS)}</p>
+                <p className="text-xs text-text-mute mt-1">{t("payments.serviceCPS")}</p>
               </div>
-              <div className="bg-blue-50 text-blue-600 p-3 rounded-lg">
+              <div className="bg-mint-dim/40 border border-mint/30 text-mint p-3 rounded-lg">
                 <Receipt className="w-5 h-5" />
               </div>
             </div>
@@ -91,7 +91,7 @@ export default function BillingPage() {
                 {mockPayments.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.period}</TableCell>
-                    <TableCell className="text-right text-muted-foreground">{fmt(p.creatorPayouts)}</TableCell>
+                    <TableCell className="text-right text-text-mute">{fmt(p.creatorPayouts)}</TableCell>
                     <TableCell className="text-right">{fmt(p.serviceFee)}</TableCell>
                     <TableCell className="text-right">{fmt(p.cpsAmount)}</TableCell>
                     <TableCell className="text-right font-bold">{fmt(p.totalBilled)}</TableCell>
@@ -102,9 +102,9 @@ export default function BillingPage() {
             </Table>
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-              <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+              <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+              <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+              <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
             </div>
           )}
         </CardContent>

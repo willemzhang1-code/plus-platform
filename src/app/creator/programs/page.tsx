@@ -19,8 +19,8 @@ export default function ProgramsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t("creator.browsePrograms")}</h1>
-        <p className="text-gray-500 mt-1">{t("creator.browseProgramsDesc")}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground font-[family-name:var(--font-fraunces)]">{t("creator.browsePrograms")}</h1>
+        <p className="text-text-mute mt-1">{t("creator.browseProgramsDesc")}</p>
       </div>
 
       {mockAvailablePrograms.length > 0 ? (
@@ -33,25 +33,25 @@ export default function ProgramsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <CardTitle className="text-lg">{p.gameName}</CardTitle>
-                      <p className="text-sm text-gray-500 mt-0.5">{p.publisher}</p>
+                      <p className="text-sm text-text-mute mt-0.5">{p.publisher}</p>
                     </div>
-                    <Badge className="bg-indigo-100 text-indigo-700 hover:bg-indigo-100">{p.status}</Badge>
+                    <Badge className="bg-mint-dim text-mint border border-mint/30 hover:bg-mint-dim">{p.status}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <p className="text-sm text-gray-600">{p.description}</p>
+                  <p className="text-sm text-text-mid">{p.description}</p>
                   <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-1.5 text-sm text-gray-500">
-                      <Percent className="h-4 w-4 text-indigo-500" />
-                      <span className="font-semibold text-gray-900">{(p.commissionRate * 100).toFixed(0)}%</span> commission
+                    <div className="flex items-center gap-1.5 text-sm text-text-mute">
+                      <Percent className="h-4 w-4 text-mint" />
+                      <span className="font-semibold text-foreground">{(p.commissionRate * 100).toFixed(0)}%</span> commission
                     </div>
-                    <div className="flex items-center gap-1.5 text-sm text-gray-500">
-                      <Users className="h-4 w-4 text-indigo-500" />
-                      <span className="font-semibold text-gray-900">{p.creatorsCount}</span> creators
+                    <div className="flex items-center gap-1.5 text-sm text-text-mute">
+                      <Users className="h-4 w-4 text-mint" />
+                      <span className="font-semibold text-foreground">{p.creatorsCount}</span> creators
                     </div>
                   </div>
                   <Button
-                    className={isApplied ? "w-full bg-green-600 hover:bg-green-600 cursor-default" : "w-full bg-indigo-600 hover:bg-indigo-700"}
+                    className={isApplied ? "w-full bg-mint-deep text-ink hover:bg-mint-deep cursor-default font-semibold" : "w-full bg-mint text-ink hover:bg-mint-bright font-semibold"}
                     onClick={() => !isApplied && handleApply(p.id)}
                   >
                     {isApplied ? (<><Check className="h-4 w-4 mr-2" />Applied</>) : "Apply Now"}
@@ -63,9 +63,9 @@ export default function ProgramsPage() {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="bg-gray-100 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-gray-400" /></div>
-          <h3 className="text-lg font-medium text-gray-900">{t("dashboard.noData")}</h3>
-          <p className="text-sm text-muted-foreground mt-1">{t("dashboard.noDataDesc")}</p>
+          <div className="border border-mint/30 bg-mint-dim/40 p-4 rounded-full mb-4"><BarChart3 className="w-8 h-8 text-mint" /></div>
+          <h3 className="text-lg font-medium text-foreground">{t("dashboard.noData")}</h3>
+          <p className="text-sm text-text-mute mt-1">{t("dashboard.noDataDesc")}</p>
         </div>
       )}
     </div>
