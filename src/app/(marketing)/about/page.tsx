@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { MapPin, ArrowRight, Gamepad2, Building2, Users, Calendar } from "lucide-react";
@@ -14,6 +13,15 @@ const publishedGames = [
 ];
 
 const partners = ["Crunchyroll", "Perfect World Games", "BOKURA", "字节跳动", "万代南梦宫", "集英社", "bokura"];
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint-dim/40 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-mint-bright">
+      <span className="h-1 w-1 rounded-full bg-mint" />
+      {children}
+    </span>
+  );
+}
 
 export default function AboutPage() {
   const { t } = useI18n();
@@ -46,28 +54,35 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-24 text-center text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+      <section className="relative overflow-hidden bg-background py-28 text-center">
+        <div className="pointer-events-none absolute inset-0 opacity-50">
+          <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Pill>About Plus</Pill>
+          <h1 className="mt-8 text-5xl font-medium tracking-tight text-foreground sm:text-6xl">
             {t("about.hero.title")}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-indigo-100">
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-text-mid leading-relaxed">
             {t("about.hero.subtitle")}
           </p>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="border-b bg-white py-10">
+      <section className="border-y border-ink-line bg-ink-alt py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50">
-                  <stat.icon className="h-5 w-5 text-indigo-600" />
+          <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`text-center ${i > 0 ? "md:border-l md:border-ink-line" : ""}`}
+              >
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-mint/30 bg-mint-dim/40 text-mint">
+                  <stat.icon className="h-4 w-4" />
                 </div>
-                <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                <p className="mt-1 text-sm text-gray-500">{stat.label}</p>
+                <p className="text-3xl font-medium text-foreground font-[family-name:var(--font-fraunces)]">{stat.value}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.18em] text-text-dim">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -75,79 +90,89 @@ export default function AboutPage() {
       </section>
 
       {/* Company Overview */}
-      <section className="bg-white py-20">
+      <section className="bg-background py-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-16 md:grid-cols-2">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">{t("about.company.title")}</h2>
-              <p className="mt-4 text-gray-600 leading-relaxed">{t("about.company.desc")}</p>
+              <Pill>Mission</Pill>
+              <h2 className="mt-5 text-3xl font-medium text-foreground">{t("about.company.title")}</h2>
+              <p className="mt-5 text-text-mute leading-relaxed">{t("about.company.desc")}</p>
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">{t("about.why.title")}</h2>
-              <p className="mt-4 text-gray-600 leading-relaxed">{t("about.why.desc")}</p>
+              <Pill>Why us</Pill>
+              <h2 className="mt-5 text-3xl font-medium text-foreground">{t("about.why.title")}</h2>
+              <p className="mt-5 text-text-mute leading-relaxed">{t("about.why.desc")}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Global Offices */}
-      <section className="bg-gray-50 py-20">
+      <section className="border-t border-ink-line bg-ink-alt py-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-gray-900">{t("about.offices.title")}</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="text-center">
+            <Pill>Global Footprint</Pill>
+            <h2 className="mt-5 text-3xl font-medium text-foreground sm:text-4xl">{t("about.offices.title")}</h2>
+          </div>
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
             {offices.map((office) => (
-              <Card key={office.city} className="border-0 shadow-md">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-2xl">{office.flag}</span>
-                    <h3 className="text-lg font-semibold text-gray-900">{office.city}</h3>
-                  </div>
-                  <div className="flex items-start gap-2 text-sm text-gray-500">
-                    <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-indigo-500" />
-                    <span className="whitespace-pre-line">{office.address}</span>
-                  </div>
-                </CardContent>
-              </Card>
+              <div
+                key={office.city}
+                className="rounded-2xl border border-ink-line bg-ink-card p-6 transition-colors hover:border-mint/40"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-2xl">{office.flag}</span>
+                  <h3 className="text-lg font-medium text-foreground">{office.city}</h3>
+                </div>
+                <div className="flex items-start gap-2 text-sm text-text-mute">
+                  <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-mint" />
+                  <span className="whitespace-pre-line leading-relaxed">{office.address}</span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Published Games */}
-      <section className="bg-white py-20">
+      <section className="border-t border-ink-line bg-background py-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-gray-900">{t("about.games.title")}</h2>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="text-center">
+            <Pill>Track Record</Pill>
+            <h2 className="mt-5 text-3xl font-medium text-foreground sm:text-4xl">{t("about.games.title")}</h2>
+          </div>
+          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line sm:grid-cols-2 lg:grid-cols-4">
             {publishedGames.map((game) => (
-              <Card key={game.name} className="border-0 shadow-md hover:shadow-lg transition-shadow">
-                <CardContent className="p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 mb-3">
-                    <Gamepad2 className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900 text-sm leading-snug">{game.name}</h3>
-                  <div className="mt-2 flex items-center gap-2">
-                    <span className="text-xs text-gray-400">{game.type}</span>
-                    <span className="text-xs text-gray-300">·</span>
-                    <span className="text-xs text-gray-400">{game.year}</span>
-                  </div>
-                </CardContent>
-              </Card>
+              <div key={game.name} className="bg-ink-card p-6 transition-colors hover:bg-ink">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-mint/30 bg-mint-dim/40 text-mint mb-4">
+                  <Gamepad2 className="h-4 w-4" />
+                </div>
+                <h3 className="font-medium text-foreground text-sm leading-snug">{game.name}</h3>
+                <div className="mt-3 flex items-center gap-2">
+                  <span className="text-xs text-text-dim">{game.type}</span>
+                  <span className="text-xs text-text-dim">·</span>
+                  <span className="text-xs text-text-dim">{game.year}</span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Partners */}
-      <section className="bg-gray-50 py-16">
+      <section className="border-t border-ink-line bg-ink-alt py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-gray-900">{t("about.partners.title")}</h2>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
+          <div className="text-center">
+            <Pill>Partners</Pill>
+            <h2 className="mt-5 text-3xl font-medium text-foreground sm:text-4xl">{t("about.partners.title")}</h2>
+          </div>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             {partners.map((name) => (
               <div
                 key={name}
-                className="flex h-12 items-center justify-center rounded-xl bg-white px-6 shadow-sm border border-gray-100"
+                className="flex h-12 items-center justify-center rounded-full border border-ink-line bg-ink-card px-6"
               >
-                <span className="text-sm font-medium text-gray-600">{name}</span>
+                <span className="text-sm text-text-mid">{name}</span>
               </div>
             ))}
           </div>
@@ -155,17 +180,20 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-20 text-center text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold">{t("marketing.cta.title")}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-100">
+      <section className="relative overflow-hidden border-t border-ink-line bg-background py-28 text-center">
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-medium text-foreground sm:text-5xl">{t("marketing.cta.title")}</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-text-mute">
             {t("marketing.cta.subtitle")}
           </p>
-          <div className="mt-8">
+          <div className="mt-10">
             <Button
               size="lg"
               render={<Link href="/contact" />}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold px-8"
+              className="bg-mint text-ink hover:bg-mint-bright font-semibold px-8"
             >
               {t("marketing.nav.requestDemo")} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

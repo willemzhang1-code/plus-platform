@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   BarChart3,
   Users,
@@ -18,6 +17,15 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 const trustedBy = ["字节跳动", "bokura", "万代南梦宫", "集英社"];
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint-dim/40 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-mint-bright">
+      <span className="h-1 w-1 rounded-full bg-mint" />
+      {children}
+    </span>
+  );
+}
 
 export default function HomePage() {
   const { t } = useI18n();
@@ -83,20 +91,24 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-24 text-white sm:py-32">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
-        <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl whitespace-pre-line">
+      <section className="relative overflow-hidden bg-background py-28 sm:py-36">
+        {/* subtle radial mint glow */}
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <Pill>KOC × Game Publishing</Pill>
+          <h1 className="mt-8 text-4xl font-medium tracking-tight text-foreground sm:text-6xl lg:text-7xl whitespace-pre-line leading-[1.05]">
             {t("marketing.hero.title")}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-indigo-100 sm:text-xl">
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-text-mid leading-relaxed">
             {t("marketing.hero.subtitle")}
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button
               size="lg"
               render={<Link href="/contact" />}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold px-8"
+              className="bg-mint text-ink hover:bg-mint-bright font-semibold px-8"
             >
               {t("marketing.hero.cta")} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -104,7 +116,7 @@ export default function HomePage() {
               size="lg"
               variant="outline"
               render={<Link href="/pricing" />}
-              className="border-white/30 text-white hover:bg-white/10 px-8 bg-transparent"
+              className="border-ink-line bg-transparent text-foreground hover:bg-ink-card hover:text-foreground px-8"
             >
               {t("marketing.hero.learnMore")}
             </Button>
@@ -113,15 +125,20 @@ export default function HomePage() {
       </section>
 
       {/* Stats Bar */}
-      <section className="border-b bg-white py-8">
+      <section className="border-y border-ink-line bg-ink-alt py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+          <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`text-center ${i > 0 ? "md:border-l md:border-ink-line" : ""}`}
+              >
+                <p className="text-4xl font-medium text-mint font-[family-name:var(--font-fraunces)]">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-sm text-gray-500">{stat.label}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.18em] text-text-dim">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
@@ -129,29 +146,35 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section className="bg-gray-50 py-20">
+      <section className="bg-background py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+            <Pill>{t("marketing.howItWorks.title")}</Pill>
+            <h2 className="mt-6 text-4xl font-medium text-foreground sm:text-5xl">
               {t("marketing.howItWorks.title")}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-500">
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-text-mute">
               {t("marketing.howItWorks.subtitle")}
             </p>
           </div>
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="mt-20 grid gap-10 md:grid-cols-3">
             {steps.map((step, i) => (
-              <div key={i} className="relative text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg">
-                  <step.icon className="h-8 w-8" />
+              <div
+                key={i}
+                className="relative rounded-2xl border border-ink-line bg-ink-card p-8 transition-colors hover:border-mint/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-mint/30 bg-mint-dim/40 text-mint">
+                    <step.icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs uppercase tracking-[0.18em] text-text-dim font-[family-name:var(--font-fraunces)]">
+                    0{i + 1}
+                  </span>
                 </div>
-                <span className="mt-4 inline-block rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
-                  {t("marketing.howItWorks.step")} {i + 1}
-                </span>
-                <h3 className="mt-3 text-xl font-semibold text-gray-900">
+                <h3 className="mt-6 text-xl font-medium text-foreground">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-gray-500">{step.description}</p>
+                <p className="mt-3 text-sm text-text-mute leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -159,49 +182,51 @@ export default function HomePage() {
       </section>
 
       {/* Key Features */}
-      <section className="bg-white py-20">
+      <section className="border-t border-ink-line bg-ink-alt py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+            <Pill>Platform</Pill>
+            <h2 className="mt-6 text-4xl font-medium text-foreground sm:text-5xl">
               {t("marketing.features.title")}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-500">
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-text-mute">
               {t("marketing.features.subtitle")}
             </p>
           </div>
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line md:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, i) => (
-              <Card key={i} className="border-0 shadow-md hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50">
-                    <feature.icon className="h-6 w-6 text-indigo-600" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-gray-900">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-gray-500">
-                    {feature.description}
-                  </p>
-                </CardContent>
-              </Card>
+              <div
+                key={i}
+                className="bg-ink-card p-8 transition-colors hover:bg-ink"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-mint/30 bg-mint-dim/40 text-mint">
+                  <feature.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-medium text-foreground">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm text-text-mute leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Trusted By */}
-      <section className="bg-gray-50 py-16">
+      <section className="border-t border-ink-line bg-background py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-sm font-semibold uppercase tracking-wider text-gray-400">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-text-dim">
             {t("marketing.trusted")}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             {trustedBy.map((name) => (
               <div
                 key={name}
-                className="flex h-12 items-center justify-center rounded-xl bg-white px-6 shadow-sm border border-gray-100"
+                className="flex h-12 items-center justify-center rounded-full border border-ink-line bg-ink-card px-6"
               >
-                <span className="text-sm font-semibold text-gray-600">
+                <span className="text-sm font-medium text-text-mid">
                   {name}
                 </span>
               </div>
@@ -211,19 +236,23 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-20 text-white">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold sm:text-4xl">
+      <section className="relative overflow-hidden border-t border-ink-line bg-ink-alt py-28">
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <Pill>Ready when you are</Pill>
+          <h2 className="mt-6 text-4xl font-medium text-foreground sm:text-5xl">
             {t("marketing.cta.title")}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-100">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-text-mute">
             {t("marketing.cta.subtitle")}
           </p>
-          <div className="mt-8">
+          <div className="mt-10">
             <Button
               size="lg"
               render={<Link href="/contact" />}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold px-8"
+              className="bg-mint text-ink hover:bg-mint-bright font-semibold px-8"
             >
               {t("marketing.hero.cta")} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

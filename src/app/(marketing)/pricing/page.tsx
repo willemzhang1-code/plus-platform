@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, X, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint-dim/40 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-mint-bright">
+      <span className="h-1 w-1 rounded-full bg-mint" />
+      {children}
+    </span>
+  );
+}
 
 export default function PricingPage() {
   const { t, tArray } = useI18n();
@@ -97,92 +105,96 @@ export default function PricingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-20 text-center text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+      <section className="relative overflow-hidden bg-background py-28 text-center">
+        <div className="pointer-events-none absolute inset-0 opacity-50">
+          <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Pill>Pricing</Pill>
+          <h1 className="mt-8 text-5xl font-medium tracking-tight text-foreground sm:text-6xl">
             {t("pricing.hero.title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-indigo-100">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-text-mid">
             {t("pricing.hero.subtitle")}
           </p>
         </div>
       </section>
 
       {/* Pricing Cards */}
-      <section className="bg-white py-20">
+      <section className="border-t border-ink-line bg-ink-alt py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {/* KOC-Driven Card */}
-            <Card className="border-2 border-indigo-200 shadow-lg">
-              <CardHeader className="text-center pb-2">
-                <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
-                  {t("pricing.koc.label")}
-                </p>
-                <CardTitle className="mt-2 text-2xl">
-                  {t("pricing.koc.title")}
-                </CardTitle>
-                <p className="mt-2 text-sm text-gray-500">
-                  {t("pricing.koc.subtitle")}
-                </p>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <ul className="space-y-3">
-                  {tArray("pricing.koc.items").map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
-                      <span className="text-sm text-gray-600">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <div className="rounded-2xl border border-ink-line bg-ink-card p-8 transition-colors hover:border-mint/40">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">
+                {t("pricing.koc.label")}
+              </p>
+              <h3 className="mt-3 text-2xl font-medium text-foreground">
+                {t("pricing.koc.title")}
+              </h3>
+              <p className="mt-2 text-sm text-text-mute">
+                {t("pricing.koc.subtitle")}
+              </p>
+              <div className="my-8 h-px bg-ink-line" />
+              <ul className="space-y-4">
+                {tArray("pricing.koc.items").map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                    <span className="text-sm text-text-mid">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* CPS Commission Card */}
-            <Card className="border-2 border-purple-200 shadow-lg">
-              <CardHeader className="text-center pb-2">
-                <p className="text-sm font-semibold uppercase tracking-wider text-purple-600">
-                  {t("pricing.cps.label")}
-                </p>
-                <CardTitle className="mt-2 text-2xl">
-                  {t("pricing.cps.title")}
-                </CardTitle>
-                <p className="mt-2 text-sm text-gray-500">
-                  {t("pricing.cps.subtitle")}
-                </p>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <ul className="space-y-3">
-                  {tArray("pricing.cps.items").map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-purple-600" />
-                      <span className="text-sm text-gray-600">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <div className="relative rounded-2xl border border-mint/40 bg-ink-card p-8">
+              <div className="absolute -top-3 left-8">
+                <Pill>Recommended</Pill>
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">
+                {t("pricing.cps.label")}
+              </p>
+              <h3 className="mt-3 text-2xl font-medium text-foreground">
+                {t("pricing.cps.title")}
+              </h3>
+              <p className="mt-2 text-sm text-text-mute">
+                {t("pricing.cps.subtitle")}
+              </p>
+              <div className="my-8 h-px bg-ink-line" />
+              <ul className="space-y-4">
+                {tArray("pricing.cps.items").map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                    <span className="text-sm text-text-mid">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Comparison Table */}
-      <section className="bg-gray-50 py-20">
+      <section className="border-t border-ink-line bg-background py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl font-bold text-gray-900">
-            {t("pricing.compare.title")}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-500">
-            {t("pricing.compare.subtitle")}
-          </p>
+          <div className="text-center">
+            <Pill>Comparison</Pill>
+            <h2 className="mt-5 text-3xl font-medium text-foreground sm:text-4xl">
+              {t("pricing.compare.title")}
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-text-mute">
+              {t("pricing.compare.subtitle")}
+            </p>
+          </div>
 
-          <div className="mt-12 overflow-x-auto">
+          <div className="mt-16 overflow-x-auto rounded-2xl border border-ink-line">
             <table className="w-full min-w-[600px] border-collapse">
-              <thead>
-                <tr className="border-b-2">
-                  <th className="py-4 text-left text-sm font-semibold text-gray-500">{t("pricing.compare.feature")}</th>
-                  <th className="py-4 text-center text-sm font-semibold text-indigo-600">Plus</th>
-                  <th className="py-4 text-center text-sm font-semibold text-gray-500">{t("pricing.compare.traditional")}</th>
-                  <th className="py-4 text-center text-sm font-semibold text-gray-500">{t("pricing.compare.diy")}</th>
+              <thead className="bg-ink-alt">
+                <tr>
+                  <th className="py-5 px-6 text-left text-xs font-semibold uppercase tracking-[0.18em] text-text-dim">{t("pricing.compare.feature")}</th>
+                  <th className="py-5 px-6 text-center text-xs font-semibold uppercase tracking-[0.18em] text-mint">Plus</th>
+                  <th className="py-5 px-6 text-center text-xs font-semibold uppercase tracking-[0.18em] text-text-dim">{t("pricing.compare.traditional")}</th>
+                  <th className="py-5 px-6 text-center text-xs font-semibold uppercase tracking-[0.18em] text-text-dim">{t("pricing.compare.diy")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -190,16 +202,16 @@ export default function PricingPage() {
                   const featureText = typeof row.feature === "object" ? row.feature[locale] : row.feature;
                   const cells = [row.plus, row.traditional, row.diy];
                   return (
-                    <tr key={idx} className="border-b">
-                      <td className="py-4 text-sm font-medium text-gray-900">{featureText}</td>
+                    <tr key={idx} className="border-t border-ink-line">
+                      <td className="py-5 px-6 text-sm font-medium text-foreground">{featureText}</td>
                       {cells.map((val, i) => (
-                        <td key={i} className="py-4 text-center text-sm">
+                        <td key={i} className="py-5 px-6 text-center text-sm">
                           {val === true ? (
-                            <Check className="mx-auto h-5 w-5 text-green-500" />
+                            <Check className="mx-auto h-5 w-5 text-mint" />
                           ) : val === false ? (
-                            <X className="mx-auto h-5 w-5 text-red-400" />
+                            <X className="mx-auto h-5 w-5 text-text-dim" />
                           ) : (
-                            <span className={i === 0 ? "font-medium text-indigo-700" : "text-gray-500"}>
+                            <span className={i === 0 ? "font-medium text-mint-bright" : "text-text-mute"}>
                               {typeof val === "object" ? val[locale] : val}
                             </span>
                           )}
@@ -215,16 +227,19 @@ export default function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white py-20">
+      <section className="border-t border-ink-line bg-ink-alt py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl font-bold text-gray-900">
-            {t("pricing.faq.title")}
-          </h2>
-          <div className="mt-12 space-y-8">
+          <div className="text-center">
+            <Pill>FAQ</Pill>
+            <h2 className="mt-5 text-3xl font-medium text-foreground sm:text-4xl">
+              {t("pricing.faq.title")}
+            </h2>
+          </div>
+          <div className="mt-16 space-y-10">
             {faqs.map((faq, i) => (
-              <div key={i}>
-                <h3 className="text-lg font-semibold text-gray-900">{faq.q[locale]}</h3>
-                <p className="mt-2 text-gray-500 leading-relaxed">{faq.a[locale]}</p>
+              <div key={i} className="border-l-2 border-mint/30 pl-6">
+                <h3 className="text-lg font-medium text-foreground">{faq.q[locale]}</h3>
+                <p className="mt-3 text-text-mute leading-relaxed">{faq.a[locale]}</p>
               </div>
             ))}
           </div>
@@ -232,17 +247,20 @@ export default function PricingPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-16 text-center text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold">{t("pricing.cta.title")}</h2>
-          <p className="mt-4 text-lg text-indigo-100">
+      <section className="relative overflow-hidden border-t border-ink-line bg-background py-24 text-center">
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint/10 blur-[140px]" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-medium text-foreground sm:text-5xl">{t("pricing.cta.title")}</h2>
+          <p className="mt-4 text-lg text-text-mute">
             {t("pricing.cta.subtitle")}
           </p>
-          <div className="mt-8">
+          <div className="mt-10">
             <Button
               size="lg"
               render={<Link href="/contact" />}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold px-8"
+              className="bg-mint text-ink hover:bg-mint-bright font-semibold px-8"
             >
               {t("marketing.nav.requestDemo")} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

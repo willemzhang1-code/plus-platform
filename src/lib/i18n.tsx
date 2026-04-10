@@ -27,10 +27,10 @@ const translations = {
   "marketing.nav.contact": { zh: "联系我们", en: "Contact" },
   "marketing.nav.login": { zh: "登录", en: "Login" },
   "marketing.nav.requestDemo": { zh: "预约演示", en: "Request Demo" },
-  "marketing.hero.title": { zh: "通过创作者营销\n驱动游戏增长", en: "Grow Your Game with\nCreator-Driven Marketing" },
+  "marketing.hero.title": { zh: "让海外KOC不只是播你的游戏\n更直接帮你卖你的游戏", en: "Western KOCs don't just stream your game.\nThey sell it." },
   "marketing.hero.subtitle": {
-    zh: "我们拥有1,000+欧美KOC创作者资源，帮助游戏厂商通过推广码驱动游戏内购，提升玩家留存与付费转化。",
-    en: "With 1,000+ Western KOC creators, we help game publishers drive in-game purchases through promo codes, boosting player retention and monetization.",
+    zh: "Plus 把 1,000+ 欧美KOC变成你的海外分销渠道——专属推广码追踪每一笔内购，按 CPS 结算。不是品牌曝光，是真金白银的流水。",
+    en: "Plus turns 1,000+ Western KOCs into your overseas distribution channel — every in-game purchase tracked through a unique promo code, settled on CPS. Not brand impressions. Real revenue.",
   },
   "marketing.hero.cta": { zh: "预约演示", en: "Request Demo" },
   "marketing.hero.learnMore": { zh: "了解更多", en: "Learn More" },
