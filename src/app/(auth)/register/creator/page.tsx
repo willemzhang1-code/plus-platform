@@ -26,12 +26,14 @@ export default function CreatorRegisterPage() {
   const [loading, setLoading] = useState(false);
 
   const handleGoogleSignUp = async () => {
+    setError("");
     const supabase = createClient();
-    const redirectTo = `${window.location.origin}/api/auth/callback`;
-    await supabase.auth.signInWithOAuth({
+    const redirectTo = `${window.location.origin}/api/auth/callback?role=CREATOR`;
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo },
     });
+    if (oauthError) setError(oauthError.message);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

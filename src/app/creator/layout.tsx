@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   DollarSign,
@@ -15,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useI18n, LanguageSwitcher } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
+import type { User } from "@supabase/supabase-js";
 
 export default function CreatorLayout({
   children,
@@ -24,6 +26,12 @@ export default function CreatorLayout({
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useI18n();
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+  }, []);
 
   const handleLogout = async () => {
     const supabase = createClient();
@@ -93,10 +101,12 @@ export default function CreatorLayout({
           </div>
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-full bg-mint-dim border border-mint/30 flex items-center justify-center text-sm font-medium text-mint">
-              C
+              {(user?.user_metadata?.name ?? user?.email ?? "C")[0].toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">Creator</p>
+              <p className="text-sm font-medium text-foreground truncate">
+                {user?.user_metadata?.name ?? user?.email ?? "Creator"}
+              </p>
               <p className="text-[10px] uppercase tracking-[0.16em] text-text-dim truncate">Creator</p>
             </div>
             <button onClick={handleLogout} className="text-text-mute hover:text-mint transition-colors">

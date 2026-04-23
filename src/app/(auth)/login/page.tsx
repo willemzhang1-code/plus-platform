@@ -20,9 +20,11 @@ function LoginForm() {
   const { t } = useI18n();
 
   const handleGoogleLogin = async () => {
+    setError("");
     const supabase = createClient();
-    const redirectTo = `${window.location.origin}/api/auth/callback`;
-    await supabase.auth.signInWithOAuth({
+    const roleParam = role === "creator" ? "CREATOR" : "PUBLISHER";
+    const redirectTo = `${window.location.origin}/api/auth/callback?role=${roleParam}`;
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo,
@@ -32,6 +34,9 @@ function LoginForm() {
         },
       },
     });
+    if (oauthError) {
+      setError(oauthError.message);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
